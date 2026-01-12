@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Storage</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Custom Title Bar -->
+  <div class="title-bar">
+    <div class="title-bar-content">
+      <div class="app-title">
+        <img src="icon.svg" alt="Prompt Storage" class="app-icon">
+        <span>Prompt Storage</span>
+      </div>
+      <div class="window-controls">
+        <button id="minimizeBtn" class="window-button" title="Minimize">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="2" y1="8" x2="14" y2="8" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+        <button id="maximizeBtn" class="window-button" title="Maximize">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="12" height="12" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+        <button id="closeBtn" class="window-button close" title="Close">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 3L13 13M13 3L3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <h1>Prompts</h1>
+      </div>
+      
+      <div class="sidebar-section">
+        <h3>Favorites</h3>
+        <div class="favorite-list" id="favoriteList"></div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Categories</h3>
+        <div class="category-list" id="categoryList"></div>
+        <button class="btn-small" id="addCategoryBtn">+ Add Category</button>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Tags</h3>
+        <div class="tag-list" id="tagList"></div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Templates</h3>
+        <button class="btn-small" id="loadTemplateBtn">📋 Load Template</button>
+        <button class="btn-small" id="saveTemplateBtn">💾 Save as Template</button>
+      </div>
+
+      <div class="sidebar-section">
+        <button class="btn-small" id="settingsBtn">⚙️ Settings</button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="top-bar">
+        <input 
+          type="text" 
+          id="searchInput" 
+          placeholder="Search prompts..." 
+          class="search-box"
+        >
+        <button class="btn-primary" id="newPromptBtn">+ New Prompt</button>
+        <button class="btn-secondary" id="exportBtn">📤 Export</button>
+        <button class="btn-secondary" id="importBtn">📥 Import</button>
+      </div>
+
+      <!-- Prompts List View -->
+      <div id="listView" class="prompts-list">
+        <div class="empty-state">
+          <p>No prompts yet. Create one to get started!</p>
+        </div>
+      </div>
+
+      <!-- Prompt Detail View -->
+      <div id="detailView" class="prompt-detail" style="display: none;">
+        <div class="detail-header">
+          <button class="btn-secondary" id="backBtn">← Back</button>
+          <div class="detail-actions">
+            <button class="btn-icon" id="favoriteBtn" title="Add to favorites">⭐</button>
+            <button class="btn-secondary" id="deletePromptBtn">Delete</button>
+          </div>
+        </div>
+
+        <div class="detail-content">
+          <div class="title-row">
+            <input 
+              type="text" 
+              id="promptTitle" 
+              placeholder="Prompt Title" 
+              class="prompt-title"
+            >
+            <div class="auto-save-indicator" id="autoSaveIndicator">✓ Saved</div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Category</label>
+              <select id="promptCategory" class="form-control">
+                <option value="">No Category</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Character Count</label>
+              <div class="char-count" id="charCount">0</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Tags</label>
+            <div class="tag-input-container">
+              <input 
+                type="text" 
+                id="tagInput" 
+                placeholder="Add tags (comma-separated)" 
+                class="form-control"
+              >
+              <button class="btn-small" id="addTagBtn">Add</button>
+            </div>
+            <div class="selected-tags" id="selectedTags"></div>
+          </div>
+
+          <div class="form-group">
+            <div class="label-with-actions">
+              <label>Prompt Content</label>
+              <div style="display: flex; gap: 8px;">
+                <button class="btn-tiny" id="sendToNoxBtn">🤖 Send to Nox</button>
+                <button class="btn-tiny" id="copyPromptBtn">📋 Copy</button>
+              </div>
+            </div>
+            <textarea 
+              id="promptContent" 
+              placeholder="Paste or write your prompt here..." 
+              class="prompt-textarea"
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Notes</label>
+            <textarea 
+              id="promptNotes" 
+              placeholder="Add any notes about this prompt..." 
+              class="notes-textarea"
+            ></textarea>
+          </div>
+
+          <button class="btn-primary" id="savePromptBtn">Save Prompt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for adding category -->
+  <div id="categoryModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <h2>Add New Category</h2>
+      <input 
+        type="text" 
+        id="categoryInput" 
+        placeholder="Category name" 
+        class="form-control"
+      >
+      <div class="modal-actions">
+        <button class="btn-secondary" id="cancelCategoryBtn">Cancel</button>
+        <button class="btn-primary" id="saveCategoryBtn">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Docked Chat Bar -->
+  <div class="chat-dock" id="chatDock">
+    <div class="chat-dock-header" id="chatDockHeader">
+      <div class="chat-dock-title">
+        <span>💬 Nox Chat</span>
+        <span class="ollama-status" id="ollamaStatus" title="Ollama connection status">●</span>
+      </div>
+      <button id="chatToggleBtn" class="chat-toggle-btn">▲</button>
+    </div>
+    <div class="chat-dock-content" id="chatDockContent" style="display: none;">
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-input-area">
+        <select id="modelSelect" class="model-select">
+          <option value="">Loading models...</option>
+        </select>
+        <div class="quick-actions">
+          <button class="quick-action-btn" data-action="expand" title="Expand this prompt">🔍 Expand</button>
+          <button class="quick-action-btn" data-action="shorten" title="Make it more concise">📏 Shorten</button>
+          <button class="quick-action-btn" data-action="clarify" title="Add clarity and structure">✨ Clarify</button>
+          <button class="quick-action-btn" data-action="context" title="Add more context">📝 Add Context</button>
+          <button class="quick-action-btn" data-action="variations" title="Generate 3 variations">🔄 Variations</button>
+          <button class="quick-action-btn" data-action="optimize" title="Optimize for AI models">⚡ Optimize</button>
+        </div>
+        <div class="chat-input-container">
+          <textarea id="chatInput" placeholder="Paste your prompt here or ask Nox for help..." class="chat-input"></textarea>
+          <button id="sendChatBtn" class="btn-primary">Send</button>
+        </div>
+        <div class="chat-footer">
+          <span class="token-count" id="tokenCount">0 chars</span>
+          <button id="clearChatBtn" class="btn-tiny">Clear Chat</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for settings -->
+  <div id="settingsModal" class="modal" style="display: none;">
+    <div class="modal-content settings-modal">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button id="closeSettingsBtn" class="close-btn">×</button>
+      </div>
+
+      <div class="settings-tabs">
+        <button class="settings-tab active" data-tab="ollama">Ollama</button>
+        <button class="settings-tab" data-tab="system-prompt">System Prompt</button>
+      </div>
+
+      <!-- Ollama Settings -->
+      <div id="ollama-tab" class="settings-tab-content active">
+        <div class="form-group">
+          <label>Ollama Host</label>
+          <input 
+            type="text" 
+            id="ollamaHost" 
+            placeholder="http://localhost" 
+            class="form-control"
+          >
+          <small>Default: http://localhost</small>
+        </div>
+
+        <div class="form-group">
+          <label>Ollama Port</label>
+          <input 
+            type="number" 
+            id="ollamaPort" 
+            placeholder="11434" 
+            class="form-control"
+            min="1"
+            max="65535"
+          >
+          <small>Default: 11434</small>
+        </div>
+
+        <div class="form-group">
+          <button id="testOllamaBtn" class="btn-secondary">Test Connection</button>
+          <div id="testResult" style="margin-top: 10px;"></div>
+        </div>
+      </div>
+
+      <!-- System Prompt Settings -->
+      <div id="system-prompt-tab" class="settings-tab-content">
+        <div class="form-group">
+          <label>Custom System Prompt</label>
+          <p style="color: var(--text-secondary); font-size: 12px; margin-bottom: 10px;">
+            This is added to Nox's default system prompt. Leave empty to use only the default.
+          </p>
+          <textarea 
+            id="customSystemPrompt" 
+            placeholder="Enter custom system prompt..." 
+            class="prompt-textarea"
+            style="min-height: 150px;"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Default System Prompt (Read-only)</label>
+          <textarea 
+            id="defaultSystemPrompt" 
+            readonly
+            class="prompt-textarea"
+            style="min-height: 150px; opacity: 0.7;"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" id="resetSettingsBtn">Reset to Defaults</button>
+        <button class="btn-primary" id="saveSettingsBtn">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for templates -->
+  <div id="templateModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Load Template</h2>
+        <button class="close-btn" onclick="document.getElementById('templateModal').style.display='none'">×</button>
+      </div>
+      <div id="templateList" class="template-list"></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="closeTemplateBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for import -->
+  <input type="file" id="fileInput" accept=".json" style="display: none;">
+
+  <script src="settings.js"></script>
+  <script src="ollama.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

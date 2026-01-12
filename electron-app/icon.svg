@@ -1,0 +1,20 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="128" cy="128" r="125" fill="#007acc" stroke="#0098ff" stroke-width="2"/>
+  
+  <!-- Prompt bubble -->
+  <path d="M 60 70 Q 55 70 55 75 L 55 160 Q 55 165 60 165 L 180 165 Q 185 165 185 160 L 185 75 Q 185 70 180 70 L 60 70 Z" fill="#1e1e1e" stroke="#0098ff" stroke-width="2"/>
+  
+  <!-- Cursor/prompt indicator -->
+  <rect x="70" y="85" width="2" height="20" fill="#4ec9b0"/>
+  
+  <!-- Text lines -->
+  <rect x="70" y="110" width="100" height="3" fill="#e0e0e0"/>
+  <rect x="70" y="120" width="95" height="3" fill="#e0e0e0"/>
+  <rect x="70" y="130" width="85" height="3" fill="#e0e0e0"/>
+  <rect x="70" y="140" width="75" height="3" fill="#b0b0b0"/>
+  
+  <!-- Sparkle/AI indicator -->
+  <circle cx="200" cy="55" r="8" fill="#4ec9b0"/>
+  <path d="M 200 48 L 200 62 M 193 55 L 207 55" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round"/>
+</svg>
